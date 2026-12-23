@@ -1,5 +1,12 @@
 import resolve from '@rollup/plugin-node-resolve';
-import css from "rollup-plugin-import-css";
+
+// Imports a CSS file as a string.
+const css = {
+	name: 'css-string',
+	transform(code, id) {
+		if (id.endsWith('.css')) return { code: `export default ${JSON.stringify(code)};`, map: { mappings: '' } };
+	},
+};
 
 export default {
 	input: 'index.js',
@@ -9,6 +16,6 @@ export default {
 	},
 	plugins: [ 
 		resolve(),
-		css(),
+		css,
 	],
 };
